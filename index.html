@@ -3,522 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aman Kumar | Full-Stack & Generative AI Developer</title>
+  <title>Aman Kumar | Full-Stack &amp; Generative AI Engineer</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0f;
-      --card: #121218;
-      --card-hover: #181822;
-      --border: rgba(255, 255, 255, 0.08);
-      --red: #ff2a4b;
-      --red-glow: rgba(255, 42, 75, 0.25);
+      --bg: #08080b;
+      --surface: #111116;
+      --surface-2: #17171f;
+      --border: rgba(255, 255, 255, 0.09);
+      --red: #ff2e3b;
+      --red-glow: rgba(255, 46, 59, 0.28);
       --text: #ffffff;
       --muted: #9ca3af;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-      scroll-behavior: smooth;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 40px 40px;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      padding-bottom: 95px;
     }
-
-    /* Ambient Red Glow */
-    .glow-spot {
-      position: fixed;
-      top: 10%;
-      right: 5%;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: -1;
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 7%; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
     }
-
-    /* Navbar */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 8%;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 11, 15, 0.85);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 46, 59, 0.12); border: 1px solid rgba(255, 46, 59, 0.4);
+      color: #fff; padding: 7px 15px; border-radius: 999px;
+      text-decoration: none; font-weight: 600; transition: 0.2s;
     }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo span {
-      width: 10px;
-      height: 10px;
-      background: var(--red);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--red);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: 0.2s;
-    }
-
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--red);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 0 20px var(--red-glow);
-      transition: 0.25s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-red:hover {
-      transform: translateY(-2px);
-      background: #e61e3e;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.25s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--red);
-      background: rgba(255, 42, 75, 0.08);
-    }
-
-    /* Hero Section */
+    .status-pill:hover { background: var(--red); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .hero {
-      padding: 60px 8% 40px;
-      position: relative;
+      position: relative; padding: 20px 7% 70px; min-height: 85vh;
+      display: flex; flex-direction: column; justify-content: center; overflow: hidden;
     }
-
-    .bg-watermark {
-      font-size: clamp(4.2rem, 13.5vw, 11.5rem);
-      font-weight: 900;
-      letter-spacing: 6px;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.06);
-      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
-      user-select: none;
-      line-height: 1;
-      margin-bottom: -35px;
+    .hero-glow {
+      position: absolute; top: 50%; left: 52%; transform: translate(-50%, -50%);
+      width: 620px; height: 420px;
+      background: radial-gradient(circle, rgba(255, 46, 59, 0.38) 0%, rgba(153, 17, 27, 0.12) 45%, transparent 72%);
+      pointer-events: none; z-index: 0;
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 40px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
+    .giant-word {
+      font-family: 'Anton', sans-serif; font-size: clamp(4.8rem, 17vw, 15.5rem);
+      line-height: 0.88; letter-spacing: 4px; text-align: center; text-transform: uppercase;
+      background: linear-gradient(180deg, #ff3b47 0%, #8f1119 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      user-select: none; position: relative; z-index: 1;
+      animation: strokeReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    .hero-intro h3 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+    @keyframes strokeReveal {
+      0% { opacity: 0; letter-spacing: 22px; transform: scale(0.96); }
+      100% { opacity: 1; letter-spacing: 4px; transform: scale(1); }
     }
-
-    .hero-intro h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 900;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
+    .hero-stage {
+      display: grid; grid-template-columns: 1.1fr 1fr 0.7fr;
+      align-items: end; gap: 24px; margin-top: -55px; position: relative; z-index: 2;
     }
-
-    .hero-intro h1 span {
-      color: var(--red);
-      text-shadow: 0 0 25px var(--red-glow);
+    .hero-left h4 { font-size: 1.15rem; font-weight: 600; color: #e5e7eb; margin-bottom: 4px; }
+    .hero-left h1 {
+      font-family: 'Anton', sans-serif; font-size: clamp(2.6rem, 4.8vw, 4.2rem);
+      line-height: 0.98; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
     }
-
-    .hero-subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 22px;
-      line-height: 1.6;
+    .role-tag {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: var(--red); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
     }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
+    .hero-left p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; max-width: 340px; margin-bottom: 18px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--red); color: #fff; padding: 10px 20px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.85rem;
+      box-shadow: 0 0 22px var(--red-glow); transition: 0.2s;
     }
-
-    .tag {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: #d1d5db;
+    .btn-primary:hover { transform: translateY(-2px); background: #e0222e; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff;
+      padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.85rem;
     }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+    .hero-portrait { display: flex; justify-content: center; }
+    .hero-portrait img {
+      width: 280px; height: 330px; object-fit: cover; border-radius: 18px;
+      border: 1px solid rgba(255, 46, 59, 0.35);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 45px rgba(255, 46, 59, 0.2);
+      -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
     }
-
-    /* Right Stats Panel */
-    .stats-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .hero-stats { display: flex; flex-direction: column; gap: 20px; text-align: right; padding-bottom: 15px; }
+    .stat-num { font-family: 'Anton', sans-serif; font-size: 2.2rem; line-height: 1; color: #fff; }
+    .stat-num span { color: var(--red); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    section.wrap { padding: 80px 7%; border-top: 1px solid var(--border); position: relative; }
+    .reveal-block { position: relative; transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-block.wireframe { opacity: 0.35; transform: translateY(28px); }
+    .reveal-block.wireframe .card, .reveal-block.wireframe .tool-card, .reveal-block.wireframe .journey-card {
+      background: transparent !important; border: 1px dashed rgba(255, 46, 59, 0.45) !important;
     }
-
-    .stat-box {
-      background: rgba(18, 18, 24, 0.9);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-      padding: 16px 20px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: 0.25s;
+    .reveal-block.wireframe .card > *, .reveal-block.wireframe .tool-card > *, .reveal-block.wireframe .journey-card > * { opacity: 0.15; }
+    .wf-chip {
+      position: absolute; top: -11px; right: 14px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; padding: 2px 8px; border-radius: 4px; background: #1f1f29;
+      border: 1px solid rgba(255,255,255,0.15); color: #facc15; opacity: 1 !important; transition: opacity 0.4s;
     }
-
-    .stat-box:hover {
-      transform: translateX(-4px);
-      border-color: var(--red);
+    .reveal-block:not(.wireframe) .wf-chip { opacity: 0 !important; pointer-events: none; }
+    .sec-head {
+      font-family: 'Anton', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 0.96; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 36px;
     }
-
-    .stat-box strong {
-      font-size: 1.1rem;
-      color: #fff;
-    }
-
-    .stat-box span {
-      font-size: 0.85rem;
-      color: var(--red);
-      font-weight: 600;
-    }
-
-    /* Sections */
-    section.container {
-      padding: 50px 8%;
-    }
-
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin-bottom: 26px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-title::before {
-      content: "";
-      width: 4px;
-      height: 24px;
-      background: var(--red);
-      border-radius: 4px;
-    }
-
-    /* Bento Grid for Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
+    .sec-head span { color: var(--red); }
+    .about-grid { display: grid; grid-template-columns: 270px 1fr; gap: 40px; align-items: start; }
+    .about-photo-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .about-photo-box img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+    .mini-spec { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .mini-spec strong { color: #fff; }
+    .editorial-lead { font-size: clamp(1.25rem, 2.3vw, 1.85rem); font-weight: 600; line-height: 1.42; margin-bottom: 18px; }
+    .editorial-lead span { color: var(--red); }
+    .editorial-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: 0.3s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; position: relative;
     }
-
-    .card:hover {
-      background: var(--card-hover);
-      border-color: rgba(255, 42, 75, 0.5);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    .card:hover { background: var(--surface-2); border-color: rgba(255, 46, 59, 0.55); transform: translateY(-5px); }
+    .card-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--red);
+      background: rgba(255, 46, 59, 0.12); border: 1px solid rgba(255, 46, 59, 0.3);
+      padding: 4px 10px; border-radius: 6px; width: fit-content; margin-bottom: 14px;
     }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 42, 75, 0.12);
-      color: var(--red);
-      border: 1px solid rgba(255, 42, 75, 0.3);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      width: fit-content;
+    .card h3 { font-family: 'Anton', sans-serif; font-size: 1.45rem; letter-spacing: 0.6px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin-bottom: 18px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+    .stack-txt { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #d1d5db; }
+    .open-btn { background: var(--red); color: #fff; text-decoration: none; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+    .toolkit-grid, .journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .tool-card, .journey-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; }
+    .journey-card { border-top: 3px solid var(--red); }
+    .yr { font-family: 'Anton', sans-serif; font-size: 1.8rem; color: var(--red); margin-bottom: 6px; }
+    .tool-card h4, .journey-card h4 { font-size: 1.02rem; margin-bottom: 8px; color: #fff; }
+    .tool-card p, .journey-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px; }
+    .pill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-tags span { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; }
+    .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; overflow: hidden; white-space: nowrap; background: #0c0c10; }
+    .marquee-inner { display: inline-block; animation: slideLeft 20s linear infinite; }
+    .marquee-inner span { font-family: 'Anton', sans-serif; font-size: 1.35rem; letter-spacing: 2px; margin: 0 18px; color: var(--muted); }
+    .marquee-inner span.hi { color: var(--red); }
+    @keyframes slideLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; max-width: 680px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    input, textarea { width: 100%; background: #09090d; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: #fff; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none; }
+    .footer-outline {
+      font-family: 'Anton', sans-serif; font-size: clamp(3.2rem, 11vw, 9.5rem); text-align: center;
+      text-transform: uppercase; letter-spacing: 4px; color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 46, 59, 0.32); margin-top: 50px; user-select: none;
     }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .bottom-dock {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: rgba(18, 18, 24, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14); padding: 8px 12px; border-radius: 999px;
+      display: flex; align-items: center; gap: 6px; box-shadow: 0 12px 35px rgba(0,0,0,0.75); z-index: 999;
     }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .tech-line {
-      font-size: 0.8rem;
-      color: #d1d5db;
-      margin-bottom: 18px;
-    }
-
-    .card-link {
-      color: var(--red);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .skill-card h4 {
-      color: var(--red);
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 35px 8%;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 850px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .bg-watermark {
-        margin-bottom: -15px;
-      }
+    .bottom-dock a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; transition: 0.2s; }
+    .bottom-dock a:hover, .bottom-dock a.active { background: var(--red); color: #fff; }
+    @media (max-width: 900px) {
+      .hero-stage { grid-template-columns: 1fr; text-align: center; margin-top: -15px; }
+      .hero-left p { margin: 0 auto 18px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { flex-direction: row; justify-content: center; text-align: center; }
+      .about-grid, .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="glow-spot"></div>
-
-  <!-- Navigation -->
-  <nav>
-    <div class="logo"><span></span> AMAN KUMAR</div>
-    <div class="nav-links">
-      <a href="#home" class="active">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="https://github.com/amanak9870-hue" target="_blank">GitHub</a>
-    </div>
-    <a href="Aman_Kumar_Resume.pdf" download class="btn-red">↓ Download Resume</a>
-  </nav>
-
-  <!-- Hero Section -->
+  <div class="topbar">
+    <div><span class="dot-live" style="display:inline-block;margin-right:6px;"></span> Full-Stack &amp; GenAI Developer</div>
+    <a href="Aman_Kumar_Resume.pdf" download class="status-pill">Download Resume &darr;</a>
+  </div>
   <header id="home" class="hero">
-    <div class="bg-watermark">DEVELOPER</div>
-    <div class="hero-grid">
-      <div class="hero-intro">
-      <img src="profile.jpg" alt="Aman Kumar" style="width:130px; height:130px; border-radius:50%; object-fit:cover; border:3px solid #ff2a4b; box-shadow:0 0 25px rgba(255,42,75,0.45); margin-bottom:18px;">
-        <h3>Hello, I'm</h3>
-        <h1>AMAN <span>KUMAR</span></h1>
-        <p class="hero-subtitle">
-          Full-Stack &amp; Generative AI Developer specializing in intelligent backend systems, RAG pipelines, financial analytics, and cybersecurity.
-        </p>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">React.js</span>
-          <span class="tag">Generative AI</span>
-          <span class="tag">SQLite</span>
-          <span class="tag">Network Security</span>
-        </div>
-        <div class="cta-group">
-          <a href="#projects" class="btn-red">Explore Projects</a>
-          <a href="Aman_Kumar_Resume.pdf" target="_blank" class="btn-outline">View Resume PDF</a>
+    <div class="hero-glow"></div>
+    <div class="giant-word">PORTFOLIO</div>
+    <div class="hero-stage">
+      <div class="hero-left">
+        <h4>Hello, I'm</h4>
+        <h1>AMAN KUMAR</h1>
+        <div class="role-tag">Full-Stack &amp; Generative AI Engineer</div>
+        <p>I build intelligent RAG pipelines, Text-to-SQL analytics engines, and secure FastAPI backends that turn raw data into decisions.</p>
+        <div class="hero-btns">
+          <a href="#work" class="btn-primary">Explore Work</a>
+          <a href="Aman_Kumar_Resume.pdf" target="_blank" class="btn-ghost">View Resume</a>
         </div>
       </div>
-
-      <div class="stats-stack">
-        <div class="stat-box">
-          <strong>4+ Full-Stack &amp; AI Projects</strong>
-          <span>Portfolio</span>
-        </div>
-        <div class="stat-box">
-          <strong>Python • FastAPI • React</strong>
-          <span>Core Stack</span>
-        </div>
-        <div class="stat-box">
-          <strong>RAG, FAISS &amp; Gemini API</strong>
-          <span>GenAI</span>
-        </div>
-        <div class="stat-box">
-          <strong>Nmap &amp; JWT Auth</strong>
-          <span>Security</span>
-        </div>
+      <div class="hero-portrait"><img src="profile.jpg" alt="Aman Kumar" onerror="this.style.display='none'"></div>
+      <div class="hero-stats">
+        <div><div class="stat-num">4<span>+</span></div><div class="stat-lbl">AI &amp; Web Apps Shipped</div></div>
+        <div><div class="stat-num">RAG</div><div class="stat-lbl">FAISS &amp; Gemini Systems</div></div>
+        <div><div class="stat-num">100<span>%</span></div><div class="stat-lbl">End-to-End Deployment</div></div>
       </div>
     </div>
   </header>
+  <section id="about" class="wrap reveal-block wireframe">
+    <span class="wf-chip">blueprint // about_node</span>
+    <h2 class="sec-head">Background &amp; <span>Approach</span></h2>
+    <div class="about-grid">
+      <div class="about-photo-box">
+        <img src="profile.jpg" alt="Aman Kumar" onerror="this.style.display='none'">
+        <div class="mini-spec"><span>Focus</span><strong>GenAI &amp; Backend</strong></div>
+        <div class="mini-spec"><span>Core</span><strong>Python &bull; FastAPI</strong></div>
+        <div class="mini-spec" style="border:none;"><span>Security</span><strong>JWT &bull; Nmap</strong></div>
+      </div>
+      <div>
+        <p class="editorial-lead">I'm passionate about <span>Generative AI</span>, <span>Backend Engineering</span>, and <span>Cybersecurity</span>. I enjoy working with Python, vector databases, and modern APIs to build <span>intelligent systems</span> that solve real-world problems.</p>
+        <p class="editorial-sub">From multi-PDF document assistants with page-level source citations to natural-language SQL analytics and JWT-secured financial trackers, I focus on clean architecture, low latency, and practical user experiences.</p>
+      </div>
+    </div>
+  </section>
 
-  <section id="projects" class="container">
-    <h2 class="section-title">Featured Projects</h2>
+  <section id="work" class="wrap reveal-block wireframe">
+    <span class="wf-chip">blueprint // shipped_projects</span>
+    <h2 class="sec-head">THINGS I'VE <span>BUILT.</span></h2>
     <div class="projects-grid">
       <div class="card">
-        <div>
-          <span class="badge">AI &amp; Data Analytics</span>
-          <h3>DataTalk AI (Text-to-SQL)</h3>
-          <p>Natural language data analytics tool converting plain English questions into SQLite queries, data tables, and auto-generated Chart.js visuals.</p>
-        </div>
-        <div>
-          <div class="tech-line">Python &bull; Pandas &bull; SQLite &bull; Gemini API</div>
-          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
-        </div>
+        <span class="wf-chip">AI // Text-to-SQL</span>
+        <div><div class="card-badge">AI &amp; DATA ANALYTICS</div><h3>DATATALK AI</h3><p>Natural language analytics engine converting plain English queries into SQLite commands, structured tables, and instant Chart.js visualizations.</p></div>
+        <div class="card-footer"><span class="stack-txt">Python &bull; SQLite &bull; Gemini</span><a href="https://github.com/amanak9870-hue" target="_blank" class="open-btn">Open Repo &nearr;</a></div>
       </div>
-
       <div class="card">
-        <div>
-          <span class="badge">FinTech &amp; Security</span>
-          <h3>Expense Intelligence</h3>
-          <p>Personal finance and expense tracking platform featuring JWT user authentication, budget analytics, and interactive spending breakdowns.</p>
-        </div>
-        <div>
-          <div class="tech-line">Python &bull; FastAPI &bull; JWT Auth &bull; SQLite</div>
-          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
-        </div>
+        <span class="wf-chip">GenAI // RAG</span>
+        <div><div class="card-badge">MULTI-PDF RAG ASSISTANT</div><h3>DOCUMIND AI</h3><p>Intelligent document Q&amp;A platform featuring overlapping text chunking, FAISS vector search, conversation memory, and exact page-level citations.</p></div>
+        <div class="card-footer"><span class="stack-txt">FastAPI &bull; FAISS &bull; Gemini</span><a href="https://documind-ai-at9t.onrender.com" target="_blank" class="open-btn">Live Demo &nearr;</a></div>
       </div>
-
       <div class="card">
-        <div>
-          <span class="badge">Full-Stack Web App</span>
-          <h3>Recruitment Job Portal</h3>
-          <p>End-to-end job listing and application tracking web app with role-based filtering, candidate pipelines, and RESTful backend APIs.</p>
-        </div>
-        <div>
-          <div class="tech-line">React.js &bull; FastAPI &bull; SQLite &bull; REST API</div>
-          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
-        </div>
+        <span class="wf-chip">FinTech // JWT</span>
+        <div><div class="card-badge">FINTECH &amp; SECURITY</div><h3>EXPENSE INTELLIGENCE</h3><p>Personal finance tracking system secured with JWT authentication, automated budget categorization, and real-time spending analytics.</p></div>
+        <div class="card-footer"><span class="stack-txt">FastAPI &bull; JWT &bull; SQLite</span><a href="https://github.com/amanak9870-hue" target="_blank" class="open-btn">Open Repo &nearr;</a></div>
       </div>
-
       <div class="card">
-        <div>
-          <span class="badge">Generative AI &amp; RAG</span>
-          <h3>DocuMind AI Assistant</h3>
-          <p>Multi-PDF intelligent document Q&amp;A assistant powered by overlapping text chunking, FAISS vector search, and page-level citations.</p>
-        </div>
-        <div>
-          <div class="tech-line">FastAPI &bull; FAISS &bull; Gemini API &bull; Python</div>
-          <a href="https://documind-ai-at9t.onrender.com" target="_blank" class="card-link">Live Demo &nearr;</a>
-        </div>
+        <span class="wf-chip">Full-Stack // Web</span>
+        <div><div class="card-badge">FULL-STACK PLATFORM</div><h3>RECRUITMENT JOB PORTAL</h3><p>End-to-end hiring and application tracking web application with candidate filtering, status pipelines, and RESTful backend APIs.</p></div>
+        <div class="card-footer"><span class="stack-txt">React &bull; FastAPI &bull; REST</span><a href="https://github.com/amanak9870-hue" target="_blank" class="open-btn">Open Repo &nearr;</a></div>
       </div>
     </div>
   </section>
 
-  <section id="skills" class="container">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h4>Backend &amp; Generative AI</h4>
-        <p>Python, FastAPI, WebSockets, REST APIs, Google Gemini API, RAG Pipelines, FAISS Vector Search</p>
-      </div>
-      <div class="skill-card">
-        <h4>Cybersecurity &amp; Networking</h4>
-        <p>Network Security, Nmap Auditing, Log Analysis, Regex Threat Detection, JWT Authentication</p>
-      </div>
-      <div class="skill-card">
-        <h4>Frontend, Databases &amp; Cloud</h4>
-        <p>HTML5, CSS3, JavaScript, React.js, SQLite, Pandas, Git/GitHub, Render Deployment</p>
-      </div>
+  <section id="skills" class="wrap reveal-block wireframe">
+    <span class="wf-chip">blueprint // skill_matrix</span>
+    <h2 class="sec-head">THE <span>TOOLKIT.</span></h2>
+    <div class="toolkit-grid">
+      <div class="tool-card"><h4>Generative AI &amp; RAG</h4><p>Semantic document retrieval, prompt engineering, embeddings, and natural-language database querying.</p><div class="pill-tags"><span>Gemini API</span><span>FAISS</span><span>RAG</span><span>Pandas</span></div></div>
+      <div class="tool-card"><h4>Backend Engineering</h4><p>High-performance asynchronous APIs, real-time WebSockets, and relational database design.</p><div class="pill-tags"><span>Python</span><span>FastAPI</span><span>REST API</span><span>SQLite</span></div></div>
+      <div class="tool-card"><h4>Frontend &amp; Deployment</h4><p>Responsive interactive interfaces, data visualization, version control, and cloud hosting.</p><div class="pill-tags"><span>React.js</span><span>HTML/CSS</span><span>JavaScript</span><span>Render</span></div></div>
+      <div class="tool-card"><h4>Cybersecurity &amp; Auth</h4><p>Token-based authentication, network reconnaissance, log parsing, and threat detection.</p><div class="pill-tags"><span>JWT Auth</span><span>Nmap</span><span>Regex</span><span>Log Analysis</span></div></div>
     </div>
   </section>
 
-  <footer>
-    &copy; 2027 Aman Kumar &bull; Built with HTML, CSS &amp; deployed on GitHub Pages
-  </footer>
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>PYTHON</span><span class="hi">&bull;</span><span>FASTAPI</span><span class="hi">&bull;</span><span>FAISS</span><span class="hi">&bull;</span><span>GEMINI API</span><span class="hi">&bull;</span><span>REACT.JS</span><span class="hi">&bull;</span><span>SQLITE</span><span class="hi">&bull;</span><span>JWT AUTH</span><span class="hi">&bull;</span><span>NMAP</span><span class="hi">&bull;</span>
+      <span>PYTHON</span><span class="hi">&bull;</span><span>FASTAPI</span><span class="hi">&bull;</span><span>FAISS</span><span class="hi">&bull;</span><span>GEMINI API</span><span class="hi">&bull;</span><span>REACT.JS</span><span class="hi">&bull;</span><span>SQLITE</span><span class="hi">&bull;</span><span>JWT AUTH</span><span class="hi">&bull;</span><span>NMAP</span><span class="hi">&bull;</span>
+    </div>
+  </div>
+
+  <section id="journey" class="wrap reveal-block wireframe">
+    <span class="wf-chip">blueprint // timeline_curve</span>
+    <h2 class="sec-head">MY <span>JOURNEY.</span></h2>
+    <div class="journey-grid">
+      <div class="journey-card"><div class="yr">01</div><h4>Core Programming &amp; Security</h4><p>Built strong foundations in Python, relational databases, network security auditing with Nmap, and log threat detection.</p></div>
+      <div class="journey-card"><div class="yr">02</div><h4>Full-Stack Web Systems</h4><p>Engineered RESTful APIs with FastAPI, JWT authentication, and responsive React.js frontends for FinTech and recruitment apps.</p></div>
+      <div class="journey-card"><div class="yr">03</div><h4>Generative AI &amp; RAG Deployment</h4><p>Shipped production AI tools including DocuMind AI (FAISS RAG) and DataTalk AI (Text-to-SQL) deployed on cloud platforms.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap reveal-block wireframe">
+    <span class="wf-chip">blueprint // connect_node</span>
+    <h2 class="sec-head">LET'S BUILD SOMETHING <span>SMART.</span></h2>
+    <div class="contact-box">
+      <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! Connect via GitHub or Resume.');">
+        <div class="form-row"><input type="text" placeholder="Your Name" required /><input type="text" placeholder="Company or College" /></div>
+        <textarea rows="4" placeholder="Message (optional)" style="margin-bottom:14px;"></textarea>
+        <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Send Message &rarr;</button>
+      </form>
+    </div>
+    <div class="footer-outline">AMAN KUMAR</div>
+  </section>
+
+  <nav class="bottom-dock">
+    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+
+  <script>
+    const blocks = document.querySelectorAll('.reveal-block');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setTimeout(() => entry.target.classList.remove('wireframe'), 180);
+      });
+    }, { threshold: 0.16 });
+    blocks.forEach(b => observer.observe(b));
+
+    const sections = document.querySelectorAll('header[id], section[id]');
+    const navLinks = document.querySelectorAll('.bottom-dock a');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 250) current = sec.getAttribute('id'); });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
