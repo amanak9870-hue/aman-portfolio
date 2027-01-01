@@ -1,107 +1,523 @@
-            <!-- Project 4 -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/50 transition">
-                <div>
-                    <span class="text-xs font-bold text-amber-400 bg-amber-950/50 border border-amber-900 px-2.5 py-1 rounded">AI & Data Analytics</span>
-                    <h3 class="text-xl font-bold text-white mt-3">DataTalk AI (Text-to-SQL)</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                        Natural language data analytics tool converting plain English questions into SQLite queries, data tables, and auto-generated Chart.js visuals.
-                    </p>
-                </div>
-                <div class="mt-6 space-y-4">
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-cyan-300">
-                        <span>Python</span> • <span>Pandas</span> • <span>SQLite</span> • <span>Gemini API</span>
-                    </div>
-                    <div class="flex gap-3 pt-2 border-t border-slate-800 text-xs font-bold">
-                        <a href="https://github.com/amanak9870-hue" target="_blank" class="text-slate-400 hover:text-white">GitHub Profile ↗</a>
-                    </div>
-                </div>
-            </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Kumar | Full-Stack & Generative AI Developer</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #121218;
+      --card-hover: #181822;
+      --border: rgba(255, 255, 255, 0.08);
+      --red: #ff2a4b;
+      --red-glow: rgba(255, 42, 75, 0.25);
+      --text: #ffffff;
+      --muted: #9ca3af;
+    }
 
-            <!-- Project 5 -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/50 transition">
-                <div>
-                    <span class="text-xs font-bold text-purple-400 bg-purple-950/50 border border-purple-900 px-2.5 py-1 rounded">FinTech & Security</span>
-                    <h3 class="text-xl font-bold text-white mt-3">Expense Intelligence</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                        Personal finance and expense tracking platform featuring JWT user authentication, budget analytics, and interactive spending breakdowns.
-                    </p>
-                </div>
-                <div class="mt-6 space-y-4">
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-cyan-300">
-                        <span>Python</span> • <span>FastAPI</span> • <span>JWT Auth</span> • <span>SQLite</span>
-                    </div>
-                    <div class="flex gap-3 pt-2 border-t border-slate-800 text-xs font-bold">
-                        <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white">GitHub Code ↗</a>
-                    </div>
-                </div>
-            </div>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
 
-            <!-- Project 6 -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/50 transition">
-                <div>
-                    <span class="text-xs font-bold text-sky-400 bg-sky-950/50 border border-sky-900 px-2.5 py-1 rounded">Full-Stack Web App</span>
-                    <h3 class="text-xl font-bold text-white mt-3">Recruitment Job Portal</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                        End-to-end job listing and application tracking web app with role-based filtering, candidate pipelines, and RESTful backend APIs.
-                    </p>
-                </div>
-                <div class="mt-6 space-y-4">
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-cyan-300">
-                        <span>React.js</span> • <span>FastAPI</span> • <span>SQLite</span> • <span>REST API</span>
-                    </div>
-                    <div class="flex gap-3 pt-2 border-t border-slate-800 text-xs font-bold">
-                        <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white">GitHub Code ↗</a>
-                    </div>
-                </div>
-            </div>
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Red Glow */
+    .glow-spot {
+      position: fixed;
+      top: 10%;
+      right: 5%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 11, 15, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--red);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 0 20px var(--red-glow);
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-red:hover {
+      transform: translateY(-2px);
+      background: #e61e3e;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red);
+      background: rgba(255, 42, 75, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 8% 40px;
+      position: relative;
+    }
+
+    .bg-watermark {
+      font-size: clamp(4.2rem, 13.5vw, 11.5rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.06);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+      user-select: none;
+      line-height: 1;
+      margin-bottom: -35px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-intro h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-intro h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .hero-intro h1 span {
+      color: var(--red);
+      text-shadow: 0 0 25px var(--red-glow);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Right Stats Panel */
+    .stats-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(18, 18, 24, 0.9);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 16px 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.25s;
+    }
+
+    .stat-box:hover {
+      transform: translateX(-4px);
+      border-color: var(--red);
+    }
+
+    .stat-box strong {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.container {
+      padding: 50px 8%;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 24px;
+      background: var(--red);
+      border-radius: 4px;
+    }
+
+    /* Bento Grid for Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 42, 75, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 42, 75, 0.12);
+      color: var(--red);
+      border: 1px solid rgba(255, 42, 75, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .tech-line {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .skill-card h4 {
+      color: var(--red);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 35px 8%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .bg-watermark {
+        margin-bottom: -15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-spot"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo"><span></span> AMAN KUMAR</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com/amanak9870-hue" target="_blank">GitHub</a>
+    </div>
+    <a href="Aman_Kumar_Resume.pdf" download class="btn-red">↓ Download Resume</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <div class="bg-watermark">DEVELOPER</div>
+    <div class="hero-grid">
+      <div class="hero-intro">
+        <h3>Hello, I'm</h3>
+        <h1>AMAN <span>KUMAR</span></h1>
+        <p class="hero-subtitle">
+          Full-Stack &amp; Generative AI Developer specializing in intelligent backend systems, RAG pipelines, financial analytics, and cybersecurity.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">React.js</span>
+          <span class="tag">Generative AI</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Network Security</span>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="max-w-6xl mx-auto px-6 py-16 space-y-8">
-        <h2 class="text-3xl font-bold text-white border-b border-slate-800 pb-4">Technical Skills</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-cyan-400 mb-3">Cybersecurity & Networking</h3>
-                <p class="text-slate-300 text-sm leading-relaxed">Network Security, Nmap Auditing, Log Analysis, Regex Threat Detection, JWT Authentication</p>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-indigo-400 mb-3">Backend & Generative AI</h3>
-                <p class="text-slate-300 text-sm leading-relaxed">Python, FastAPI, WebSockets, REST APIs, Google Gemini API, RAG Pipelines, FAISS Vector Search</p>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-                <h3 class="text-lg font-bold text-emerald-400 mb-3">Frontend, Databases & Cloud</h3>
-                <p class="text-slate-300 text-sm leading-relaxed">React.js, JavaScript (ES6+), Tailwind CSS, Chart.js, SQLite, Git, GitHub, Render</p>
-            </div>
+        <div class="cta-group">
+          <a href="#projects" class="btn-red">Explore Projects</a>
+          <a href="Aman_Kumar_Resume.pdf" target="_blank" class="btn-outline">View Resume PDF</a>
         </div>
-    </section>
+      </div>
 
-    <!-- Education Section -->
-    <section id="education" class="max-w-6xl mx-auto px-6 py-16 space-y-6">
-        <h2 class="text-3xl font-bold text-white border-b border-slate-800 pb-4">Education</h2>
-        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-            <h3 class="text-xl font-bold text-white">B.Tech in Network Security and Engineering</h3>
-            <p class="text-cyan-400 font-medium text-sm mt-1">Delhi Skill and Entrepreneurship University (DSEU)</p>
-            <p class="text-slate-400 text-xs mt-1">Dwarka Campus, New Delhi • Expected Graduation: 2027</p>
-            <p class="text-slate-400 text-xs mt-3">Interests: Full-Stack Engineering, Cybersecurity Threat Hunting, AI Automation, Cricket</p>
+      <div class="stats-stack">
+        <div class="stat-box">
+          <strong>4+ Full-Stack &amp; AI Projects</strong>
+          <span>Portfolio</span>
         </div>
-    </section>
-
-    <!-- Contact & Footer -->
-    <footer id="contact" class="border-t border-slate-800 bg-slate-900/50 mt-12">
-        <div class="max-w-6xl mx-auto px-6 py-12 text-center space-y-4">
-            <h2 class="text-2xl font-bold text-white">Let's Connect</h2>
-            <p class="text-slate-400 text-sm">Open to Full-Stack, Python Backend, AI, and Cybersecurity Internship opportunities.</p>
-            <div class="flex flex-wrap justify-center gap-4 text-sm font-medium text-cyan-400">
-                <a href="mailto:amanak9870@gmail.com" class="hover:underline">amanak9870@gmail.com</a>
-                <span class="text-slate-600">•</span>
-                <span>+91-8743069703</span>
-                <span class="text-slate-600">•</span>
-                <span>Gurugram / New Delhi, India</span>
-            </div>
-            <p class="text-slate-600 text-xs pt-6">© 2026 Aman Kumar. Built with Tailwind CSS.</p>
+        <div class="stat-box">
+          <strong>Python • FastAPI • React</strong>
+          <span>Core Stack</span>
         </div>
-    </footer>
+        <div class="stat-box">
+          <strong>RAG, FAISS &amp; Gemini API</strong>
+          <span>GenAI</span>
+        </div>
+        <div class="stat-box">
+          <strong>Nmap &amp; JWT Auth</strong>
+          <span>Security</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <section id="projects" class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <div>
+          <span class="badge">AI &amp; Data Analytics</span>
+          <h3>DataTalk AI (Text-to-SQL)</h3>
+          <p>Natural language data analytics tool converting plain English questions into SQLite queries, data tables, and auto-generated Chart.js visuals.</p>
+        </div>
+        <div>
+          <div class="tech-line">Python &bull; Pandas &bull; SQLite &bull; Gemini API</div>
+          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">FinTech &amp; Security</span>
+          <h3>Expense Intelligence</h3>
+          <p>Personal finance and expense tracking platform featuring JWT user authentication, budget analytics, and interactive spending breakdowns.</p>
+        </div>
+        <div>
+          <div class="tech-line">Python &bull; FastAPI &bull; JWT Auth &bull; SQLite</div>
+          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Full-Stack Web App</span>
+          <h3>Recruitment Job Portal</h3>
+          <p>End-to-end job listing and application tracking web app with role-based filtering, candidate pipelines, and RESTful backend APIs.</p>
+        </div>
+        <div>
+          <div class="tech-line">React.js &bull; FastAPI &bull; SQLite &bull; REST API</div>
+          <a href="https://github.com/amanak9870-hue" target="_blank" class="card-link">GitHub Code &nearr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Generative AI &amp; RAG</span>
+          <h3>DocuMind AI Assistant</h3>
+          <p>Multi-PDF intelligent document Q&amp;A assistant powered by overlapping text chunking, FAISS vector search, and page-level citations.</p>
+        </div>
+        <div>
+          <div class="tech-line">FastAPI &bull; FAISS &bull; Gemini API &bull; Python</div>
+          <a href="https://documind-ai-at9t.onrender.com" target="_blank" class="card-link">Live Demo &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Backend &amp; Generative AI</h4>
+        <p>Python, FastAPI, WebSockets, REST APIs, Google Gemini API, RAG Pipelines, FAISS Vector Search</p>
+      </div>
+      <div class="skill-card">
+        <h4>Cybersecurity &amp; Networking</h4>
+        <p>Network Security, Nmap Auditing, Log Analysis, Regex Threat Detection, JWT Authentication</p>
+      </div>
+      <div class="skill-card">
+        <h4>Frontend, Databases &amp; Cloud</h4>
+        <p>HTML5, CSS3, JavaScript, React.js, SQLite, Pandas, Git/GitHub, Render Deployment</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2027 Aman Kumar &bull; Built with HTML, CSS &amp; deployed on GitHub Pages
+  </footer>
 </body>
 </html>
